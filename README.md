@@ -1,16 +1,41 @@
 # World-Simulation
 
-An artificial-life simulation on a Perlin-noise island. Organisms have to:
+**An artificial-life sandbox in C++17: organisms with neural-network brains evolve their behaviour and bodies on a Perlin-noise island while fighting hunger, heat and each other.**
+
+[![CI](https://github.com/fekoester/World-Simulation/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/World-Simulation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+![SFML](https://img.shields.io/badge/viewer-SFML%202%20%7C%203-8CC445.svg)
+
+<p align="center">
+  <img src="docs/world.gif" width="420" alt="Organisms moving and evolving on a Perlin-noise island">
+</p>
+<p align="center"><em>Seed 2 with the <code>configs/evolving.ini</code> preset, 12 000 steps. Brightness is food; dots are organisms with a heading tick.</em></p>
+
+Every organism has to:
 - find food
-- keep their body temperature between freezing and overheating
-- avoid or attack each other
+- keep its body temperature between freezing and overheating
+- avoid or attack the others
 - reproduce
 
-Every organism has its own neural-network brain. Offspring inherit the brain and the body (size, colour, heat production, heat loss) with mutations, so behaviour and bodies evolve.
+Each one has its own neural-network brain. Offspring inherit the brain and the body (size, colour, heat production, heat loss) with mutations, so behaviour and bodies evolve.
 
-![simulation](docs/world.gif)
+**Highlights**
+- Neuroevolution with no gradient: the brain is fixed for life, and selection acts only through survival and breeding.
+- Heading-relative senses: a view grid of the tiles ahead, plus the nearest neighbours.
+- A heat and energy budget ties body size and metabolism (heat production and loss) to the local climate.
+- Deterministic per seed; runs headless (CSV stats, frame dumps) or in an interactive SFML viewer.
+- About 250 steps/s with 1000 organisms on one core (spatial hash grid). Tested with doctest under ASan and UBSan.
 
-*Seed 2 with the `configs/evolving.ini` preset, 12 000 steps. Brightness is food; dots are organisms with a heading tick.*
+## Quick start
+
+```bash
+sudo apt install libsfml-dev doctest-dev            # Debian / Ubuntu
+make
+./wsim --config configs/evolving.ini --seed 2       # interactive viewer
+```
+
+The full set of build options and flags is below.
 
 ## Build and run
 
@@ -169,3 +194,14 @@ configs/        evolving.ini preset
 tools/          render_gif.py, plot_stats.py
 third_party/    PerlinNoise.hpp (siv::PerlinNoise, MIT, Ryo Suzuki)
 ```
+
+## Related projects
+
+- [PWG](https://github.com/fekoester/PWG): Dwarf-Fortress-like procedural world generation with rivers, climate and civilizations.
+- [PPS](https://github.com/fekoester/PPS): the Primordial Particle System, where cell-like structures emerge from one motion law.
+- [Ant-Simulation](https://github.com/fekoester/Ant-Simulation): ant colonies foraging with pheromone trails.
+- [NEAT-Implementation](https://github.com/fekoester/NEAT-Implementation): NeuroEvolution of Augmenting Topologies in C++17.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE). `third_party/PerlinNoise.hpp` keeps its own MIT licence.
